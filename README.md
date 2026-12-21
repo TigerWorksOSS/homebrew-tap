@@ -11,11 +11,11 @@ be inferred or filled in before those artifacts exist.
 
 ## Install
 
-After the formula has real release checksums, add the tap and install:
+After the formula has real release checksums, install with its fully
+qualified tap name. Homebrew adds the tap and trusts only this formula:
 
 ```sh
-brew tap TigerWorksOSS/tap
-brew install whychanged
+brew install TigerWorksOSS/tap/whychanged
 ```
 
 Homebrew installs a precompiled binary; it does not build WhyChanged from
@@ -51,11 +51,13 @@ The formula selects these release archives:
 
 - macOS ARM64 (`aarch64-apple-darwin`, Apple Silicon)
 - macOS x86_64 (`x86_64-apple-darwin`, Intel)
-- Linux ARM64 (`aarch64-unknown-linux-gnu`, glibc)
-- Linux x86_64 (`x86_64-unknown-linux-gnu`, glibc)
+- Linux ARM64 (`aarch64-unknown-linux-gnu`, glibc 2.39 or newer)
+- Linux x86_64 (`x86_64-unknown-linux-gnu`, glibc 2.39 or newer)
 
-Linux musl distributions and other CPU architectures are not covered by this
-formula. Windows artifacts are not distributed through this tap.
+The glibc floor matches the Ubuntu 24.04 release runners. Older glibc
+versions, Linux musl distributions, and other CPU architectures are not
+covered by this formula. Windows artifacts are not distributed through this
+tap.
 
 For shell integration, project setup, and product documentation, see the
 [WhyChanged README](https://github.com/TigerWorksOSS/whychanged#readme). The
