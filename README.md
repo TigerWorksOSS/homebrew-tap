@@ -11,11 +11,11 @@ be inferred or filled in before those artifacts exist.
 
 ## Install
 
-After the formula has real release checksums, add the tap and install:
+After the formula has real release checksums, install with its fully
+qualified tap name. Homebrew adds the tap and trusts only this formula:
 
 ```sh
-brew tap TigerWorksOSS/tap
-brew install whychanged
+brew install TigerWorksOSS/tap/whychanged
 ```
 
 Homebrew installs a precompiled binary; it does not build WhyChanged from
