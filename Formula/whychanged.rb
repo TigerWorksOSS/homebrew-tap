@@ -1,29 +1,28 @@
 # frozen_string_literal: true
 
-# Formula template: replace the version and all checksum placeholders in the tap before publishing.
+# Homebrew formula for the WhyChanged CLI.
 class Whychanged < Formula
   desc "Local-first CLI that explains what changed since a successful command"
   homepage "https://github.com/TigerWorksOSS/whychanged"
-  version "0.1.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v#{version}/whychanged-aarch64-apple-darwin.tar.gz"
-      sha256 "REPLACE_WITH_RELEASE_SHA256"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.0/whychanged-aarch64-apple-darwin.tar.gz"
+      sha256 "a216e6a1987c1d4a1e3f701d873ee05c087e2a26cb2e6db397c864107543f8f7"
     else
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v#{version}/whychanged-x86_64-apple-darwin.tar.gz"
-      sha256 "REPLACE_WITH_RELEASE_SHA256"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.0/whychanged-x86_64-apple-darwin.tar.gz"
+      sha256 "776d3076f3c114527bda222ec50e7d1db79d266063651ae6584000b1691dd2d5"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v#{version}/whychanged-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "REPLACE_WITH_RELEASE_SHA256"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.0/whychanged-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "b4b4bae11eb47bfb1bd6aecb755dfe27cca0831c55ad5f95b087e297354b4e28"
     else
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v#{version}/whychanged-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "REPLACE_WITH_RELEASE_SHA256"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.0/whychanged-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "7dc605cf08a90ea08113171f7d39e8fe23b73e01ac1a554e3283e7050661dfc6"
     end
   end
 

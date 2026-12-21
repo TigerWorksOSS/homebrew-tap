@@ -4,15 +4,14 @@ This tap distributes the WhyChanged command line tool for macOS and Linux.
 
 ## Availability
 
-The formula is staged with SHA-256 placeholders. It will be installable after
-the first WhyChanged release publishes its platform archives and the formula is
-updated with the real checksums from those release assets. No checksum should
-be inferred or filled in before those artifacts exist.
+WhyChanged 0.1.0 is available for macOS Apple Silicon and Intel, plus Linux
+ARM64 and x86_64 with glibc 2.39 or newer. The formula uses the SHA-256 checksums
+of the published release archives.
 
 ## Install
 
-After the formula has real release checksums, install with its fully
-qualified tap name. Homebrew adds the tap and trusts only this formula:
+Install with the fully qualified tap name. Homebrew adds the tap and trusts
+only this formula:
 
 ```sh
 brew install TigerWorksOSS/tap/whychanged
