@@ -4,25 +4,26 @@
 class Whychanged < Formula
   desc "Local-first CLI that explains what changed since a successful command"
   homepage "https://github.com/TigerWorksOSS/whychanged"
+  version "0.1.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.0/whychanged-aarch64-apple-darwin.tar.gz"
-      sha256 "a216e6a1987c1d4a1e3f701d873ee05c087e2a26cb2e6db397c864107543f8f7"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.1/whychanged-aarch64-apple-darwin.tar.gz"
+      sha256 "a1bb3c1f43f75710b890f06915a8efe91fe3440a3a18164fc2b50898e9c24a1e"
     else
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.0/whychanged-x86_64-apple-darwin.tar.gz"
-      sha256 "776d3076f3c114527bda222ec50e7d1db79d266063651ae6584000b1691dd2d5"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.1/whychanged-x86_64-apple-darwin.tar.gz"
+      sha256 "4a6dec10a05cfef858f4e4a6a51572df3e25c95b3a36e5b675e5399c9ab184c7"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.0/whychanged-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "b4b4bae11eb47bfb1bd6aecb755dfe27cca0831c55ad5f95b087e297354b4e28"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.1/whychanged-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "1549b19f2dbab7c6c5dde188374cfe96e03cd62948ab9651ffa9d299f95dfd6f"
     else
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.0/whychanged-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7dc605cf08a90ea08113171f7d39e8fe23b73e01ac1a554e3283e7050661dfc6"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.1.1/whychanged-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "4662e86eae5d764f5079d97695366345c95188f6235ef3885fc3d1a48b84bd6a"
     end
   end
 
