@@ -1,0 +1,65 @@
+name: Validate WhyChanged formula
+
+on:
+  pull_request:
+    paths:
+      - Formula/whychanged.rb
+      - .github/workflows/validate.yml
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Homebrew (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install and upgrade the formula
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          tap=TigerWorksOSS/tap
+          package=$tap/whychanged
+          fixture="$RUNNER_TEMP/whychanged-tap"
+          git clone --no-local "$GITHUB_WORKSPACE" "$fixture"
+          git -C "$fixture" checkout -B audit "$BASE_SHA"
+          brew tap "$tap" "$fixture"
+          brew trust --formula "$package"
+          previous=$(sed -nE 's/^  version "([^"]+)"$/\1/p' "$fixture/Formula/whychanged.rb")
+          current=$(sed -nE 's/^  version "([^"]+)"$/\1/p' Formula/whychanged.rb)
+          if [[ "$previous" != "$current" ]]; then
+            brew install "$package"
+            test "$(whychanged --version)" = "whychanged $previous"
+            whychanged --version
+          fi
+
+          git -C "$fixture" reset --hard "$(git rev-parse HEAD)"
+          git -C "$(brew --repository "$tap")" pull --ff-only
+          if [[ "$previous" != "$current" ]]; then
+            brew upgrade "$package"
+            test "$(whychanged --version)" = "whychanged $current"
+            whychanged --version
+            brew uninstall "$package"
+          fi
+
+          brew install "$package"
+          test "$(whychanged --version)" = "whychanged $current"
+          whychanged --version
+          brew test "$package"

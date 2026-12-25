@@ -4,7 +4,7 @@ This tap distributes the WhyChanged command line tool for macOS and Linux.
 
 ## Availability
 
-WhyChanged 0.1.1 is available for macOS Apple Silicon and Intel, plus Linux
+WhyChanged is available for macOS Apple Silicon and Intel, plus Linux
 ARM64 and x86_64 with glibc 2.39 or newer. The formula uses the SHA-256 checksums
 of the published release archives.
 
