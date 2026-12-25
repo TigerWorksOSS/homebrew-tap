@@ -42,8 +42,8 @@ jobs:
           git -C "$fixture" checkout -B audit "$BASE_SHA"
           brew tap "$tap" "$fixture"
           brew trust --formula "$package"
-          previous=$(sed -nE 's/^  version "([^"]+)"$/\1/p' "$fixture/Formula/whychanged.rb")
-          current=$(sed -nE 's/^  version "([^"]+)"$/\1/p' Formula/whychanged.rb)
+          previous=$(sed -nE 's,.*releases/download/v([0-9.]+)/.*,\1,p' "$fixture/Formula/whychanged.rb" | sort -u)
+          current=$(sed -nE 's,.*releases/download/v([0-9.]+)/.*,\1,p' Formula/whychanged.rb | sort -u)
           if [[ "$previous" != "$current" ]]; then
             brew install "$package"
             test "$(whychanged --version)" = "whychanged $previous"
