@@ -4,7 +4,6 @@
 class Whychanged < Formula
   desc "Local-first CLI that explains what changed since a successful command"
   homepage "https://github.com/TigerWorksOSS/whychanged"
-  version "0.1.1"
   license "MIT"
 
   on_macos do
