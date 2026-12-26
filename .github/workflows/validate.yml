@@ -22,7 +22,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           diff_status=0
-          git diff --quiet "$BASE_SHA" HEAD -- Formula/whychanged.rb .github/workflows/validate.yml || diff_status=$?
+          git diff --quiet "$BASE_SHA" HEAD -- \
+            Formula/whychanged.rb .github/workflows/validate.yml \
+            .github/workflows/update.yml scripts/update_formula.py || diff_status=$?
           case "$diff_status" in
             0) echo "validate=false" >> "$GITHUB_OUTPUT" ;;
             1) echo "validate=true" >> "$GITHUB_OUTPUT" ;;
@@ -49,6 +51,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify published archives and formula checksums
+        if: matrix.os == 'ubuntu-24.04'
+        run: python3 scripts/update_formula.py --check
       - name: Install and upgrade the formula
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
