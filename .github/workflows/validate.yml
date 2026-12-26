@@ -2,17 +2,38 @@ name: Validate WhyChanged formula
 
 on:
   pull_request:
-    paths:
-      - Formula/whychanged.rb
-      - .github/workflows/validate.yml
-      - .github/workflows/update.yml
-      - scripts/update_formula.py
 
 permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Detect formula changes
+    runs-on: ubuntu-24.04
+    outputs:
+      validate: ${{ steps.paths.outputs.validate }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          diff_status=0
+          git diff --quiet "$BASE_SHA" HEAD -- \
+            Formula/whychanged.rb .github/workflows/validate.yml \
+            .github/workflows/update.yml scripts/update_formula.py || diff_status=$?
+          case "$diff_status" in
+            0) echo "validate=false" >> "$GITHUB_OUTPUT" ;;
+            1) echo "validate=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$diff_status" ;;
+          esac
+
   install:
+    needs: changes
+    if: needs.changes.outputs.validate == 'true'
     name: Homebrew (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -68,3 +89,20 @@ jobs:
           test "$(whychanged --version)" = "whychanged $current"
           whychanged --version
           brew test "$package"
+
+  result:
+    name: Homebrew validation
+    if: always()
+    needs: [changes, install]
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          CHANGE_RESULT: ${{ needs.changes.result }}
+          VALIDATE: ${{ needs.changes.outputs.validate }}
+          INSTALL_RESULT: ${{ needs.install.result }}
+        run: |
+          test "$CHANGE_RESULT" = success
+          case "$VALIDATE:$INSTALL_RESULT" in
+            true:success|false:skipped) ;;
+            *) exit 1 ;;
+          esac
