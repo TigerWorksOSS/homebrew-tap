@@ -62,3 +62,13 @@ For shell integration, project setup, and product documentation, see the
 [WhyChanged README](https://github.com/TigerWorksOSS/whychanged#readme). The
 release process and formula update steps are documented in the project's
 [release guide](https://github.com/TigerWorksOSS/whychanged/blob/main/docs/releasing.md).
+
+## Formula update automation
+
+The [update workflow](.github/workflows/update.yml) checks for a newer stable
+WhyChanged release daily at 06:43 UTC and can also be run manually from the
+Actions tab on `main`. It verifies all four archives against their published
+SHA-256 files before opening one formula PR per release. Maintainers can select
+**Approve workflows to run** on the PR when GitHub prompts. The PR validation
+checks fresh installs and, when the version changes, upgrades on all four
+supported platforms. A maintainer reviews and merges the update.

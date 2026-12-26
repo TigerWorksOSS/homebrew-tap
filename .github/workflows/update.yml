@@ -1,0 +1,61 @@
+name: Update stable WhyChanged
+
+on:
+  schedule:
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: update-whychanged
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'TigerWorksOSS/homebrew-tap' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify release and propose formula update
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result=$(python3 scripts/update_formula.py)
+          printf '%s\n' "$result"
+          if git diff --quiet -- Formula/whychanged.rb; then
+            exit 0
+          fi
+
+          version=$(sed -n 's/^version=//p' <<< "$result")
+          branch="automation/whychanged-$version"
+          existing=$(gh pr list --head "$branch" --base main --state all --limit 1 --json url --jq '.[].url')
+          if [[ -n "$existing" ]]; then
+            echo "An update PR already exists for v$version ($existing)."
+            exit 0
+          fi
+
+          remote_branch=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -z "$remote_branch" ]]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git switch -c "$branch"
+            git add Formula/whychanged.rb
+            git commit -m "Update WhyChanged to $version"
+            git push origin "$branch"
+          else
+            git fetch origin "refs/heads/$branch"
+            git diff --exit-code FETCH_HEAD -- Formula/whychanged.rb
+            git diff --exit-code HEAD...FETCH_HEAD -- . ':(exclude)Formula/whychanged.rb'
+          fi
+
+          gh pr create --base main --head "$branch" \
+            --title "Update WhyChanged to $version" \
+            --body "All four macOS and Linux archives matched the SHA-256 checksums published with WhyChanged v$version. Approve the validation workflows when GitHub prompts, then review the formula update and installation checks."
