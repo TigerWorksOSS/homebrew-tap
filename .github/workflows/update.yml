@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   update:
-    if: github.repository == 'TigerWorksOSS/homebrew-tap' && github.ref == 'refs/heads/verification/homebrew-updater-3'
+    if: github.repository == 'TigerWorksOSS/homebrew-tap' && github.ref == 'refs/heads/verification/homebrew-updater-3-retest'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: verification/homebrew-updater-3
+          ref: verification/homebrew-updater-3-retest
           fetch-depth: 0
       - name: Verify release and propose formula update
         shell: bash
@@ -33,8 +33,8 @@ jobs:
           fi
 
           version=$(sed -n 's/^version=//p' <<< "$result")
-          branch="verification/homebrew-updater-3-whychanged-$version"
-          existing=$(gh pr list --head "$branch" --base verification/homebrew-updater-3 --state all --limit 1 --json url --jq '.[].url')
+          branch="verification/homebrew-updater-3-retest-whychanged-$version"
+          existing=$(gh pr list --head "$branch" --base verification/homebrew-updater-3-retest --state all --limit 1 --json url --jq '.[].url')
           if [[ -n "$existing" ]]; then
             echo "An update PR already exists for v$version ($existing)."
             exit 0
@@ -54,6 +54,6 @@ jobs:
             git diff --exit-code HEAD...FETCH_HEAD -- . ':(exclude)Formula/whychanged.rb'
           fi
 
-          gh pr create --base verification/homebrew-updater-3 --head "$branch" \
+          gh pr create --base verification/homebrew-updater-3-retest --head "$branch" \
             --title "Update WhyChanged to $version" \
             --body "All four macOS and Linux archives matched the SHA-256 checksums published with WhyChanged v$version. Approve the validation workflows when GitHub prompts, then review the formula update and installation checks."
