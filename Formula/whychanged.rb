@@ -8,21 +8,21 @@ class Whychanged < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.2.0/whychanged-aarch64-apple-darwin.tar.gz"
-      sha256 "6d7ed5af8bde46e6d8fbb750477a2f517419441f7ab75f4e8ece281456ad7ff7"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-aarch64-apple-darwin.tar.gz"
+      sha256 "48d56fb23881b19c357b23a7010e5ec45936ef874f557a5d7d234df4962a0eab"
     else
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.2.0/whychanged-x86_64-apple-darwin.tar.gz"
-      sha256 "89957d08cb3c51d203a596d2b02a7c851b06bb8bd2140d73fd2abe824f4ca64d"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-x86_64-apple-darwin.tar.gz"
+      sha256 "bc71fd4dbce2df45c52dda684c9a62c54092e8185c3a0607d45a4930a34371e9"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.2.0/whychanged-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "8fcba55138186485b4deb710e9ea254a21b5ea2b53a06b0791de845edea63929"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "ee9e70c5dde42ded05c42fc956fd28e0ce0a0d2911d5e7333cadf6aa17db7ca8"
     else
-      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.2.0/whychanged-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "4e2794e357f70d354dc9d18de447609bde0f6793096b19e3b137b8d68ee487f2"
+      url "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f5fddaeba408589189a27e4784e63125bf63ebbee531202d3d31b55bfd9e1cc6"
     end
   end
 
